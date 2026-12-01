@@ -56,7 +56,7 @@ if os.getenv('AUTH', 'NONE') == 'SAML_MOCK':
 if os.getenv('ENV', 'localdev') == 'localdev':
     MEDIA_ROOT = os.getenv('MEDIA_ROOT', '/app/media')
     VITE_MANIFEST_PATH = os.path.join(
-        BASE_DIR, 'interview_db', 'static', 'manifest.json'
+        BASE_DIR, 'interview_db', 'static','.vite', 'manifest.json'
     )
 else:
     STORAGES = {
