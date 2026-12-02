@@ -75,7 +75,7 @@ else:
             'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage',
         },
     }
-    VITE_MANIFEST_PATH = os.path.join(os.sep, 'static', 'manifest.json')
+    VITE_MANIFEST_PATH = os.path.join(os.sep, 'static','.vite', 'manifest.json')
     CSRF_TRUSTED_ORIGINS = ['https://' + os.getenv('CLUSTER_CNAME')]
 
 REST_FRAMEWORK = {
