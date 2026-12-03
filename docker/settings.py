@@ -8,10 +8,12 @@ from .base_settings import *
 DEBUG = os.getenv('ENV', 'localdev') == 'localdev'
 
 INSTALLED_APPS.remove('django.contrib.admin')
+INSTALLED_APPS.remove("django.contrib.staticfiles")
 INSTALLED_APPS += [
     'project.apps.InterviewAdminConfig',
     'interview_db.apps.InterviewConfig',
     'rest_framework',
+    'interview_db.apps.ViteStaticFilesConfig',
 ]
 
 TEMPLATES = [
@@ -56,7 +58,7 @@ if os.getenv('AUTH', 'NONE') == 'SAML_MOCK':
 if os.getenv('ENV', 'localdev') == 'localdev':
     MEDIA_ROOT = os.getenv('MEDIA_ROOT', '/app/media')
     VITE_MANIFEST_PATH = os.path.join(
-        BASE_DIR, 'interview_db', 'static', 'manifest.json'
+        BASE_DIR, 'interview_db', 'static','.vite', 'manifest.json'
     )
 else:
     STORAGES = {
@@ -75,7 +77,7 @@ else:
             'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage',
         },
     }
-    VITE_MANIFEST_PATH = os.path.join(os.sep, 'static', 'manifest.json')
+    VITE_MANIFEST_PATH = os.path.join(os.sep, 'static','.vite', 'manifest.json')
     CSRF_TRUSTED_ORIGINS = ['https://' + os.getenv('CLUSTER_CNAME')]
 
 REST_FRAMEWORK = {
