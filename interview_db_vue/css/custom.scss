@@ -27,7 +27,15 @@ $card-cap-bg: $light;
 $card-cap-color: $primary;
 
 @use "sass:map";
-@import "bootstrap/scss/bootstrap";
+
+// bootstrap (sass part 1): only functions, variables, maps and mixins.
+// These emit no css, so they are safe to load early and let the rules below
+// use bootstrap's variables and mixins.
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
 
 // app custom colors
 $custom-colors: (
@@ -397,9 +405,12 @@ $theme-colors-rgb: map-loop($theme-colors, to-rgb, "$value");
 $utilities-colors: map-merge($utilities-colors, $theme-colors-rgb);
 $utilities-text-colors: map-loop($utilities-colors, rgba-css-var, "$key", "text");
 $utilities-bg-colors: map-loop($utilities-colors, rgba-css-var, "$key", "bg");
-$utilities: (
+// bootstrap (sass part 2): utilities are imported now so $utilities exists
+// and can be extended instead of redefined
+@import "bootstrap/scss/utilities";
+$utilities: map-merge($utilities, (
   // MARK: bg-color-hover (changes bg-color on hover)
-  "background-color": (property: background-color,
+  "bg-color-hover": (property: background-color,
     class: bg,
     state: hover focus,
     values: map-merge($theme-colors,
@@ -409,7 +420,7 @@ $utilities: (
       )),
   ),
   // MARK: text-color-hover (changes text-color on hover)
-  "color": (property: color,
+  "text-color-hover": (property: color,
     class: text,
     state: hover focus,
     values: map-merge($theme-colors,
@@ -417,7 +428,7 @@ $utilities: (
         "transparent": transparent,
       )),
   )
-);
+));
 
 // additional non-bootstrap styles
 // .btn-info {
@@ -433,5 +444,38 @@ $utilities: (
 
 
 // MARK: import bootstrap and bootstrap-icons last
-@import "bootstrap/scss/bootstrap";
+// bootstrap (sass part 3): everything that emits css, once, after the custom rules
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/reboot";
+@import "bootstrap/scss/type";
+@import "bootstrap/scss/images";
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/grid";
+@import "bootstrap/scss/tables";
+@import "bootstrap/scss/forms";
+@import "bootstrap/scss/buttons";
+@import "bootstrap/scss/transitions";
+@import "bootstrap/scss/dropdown";
+@import "bootstrap/scss/button-group";
+@import "bootstrap/scss/nav";
+@import "bootstrap/scss/navbar";
+@import "bootstrap/scss/card";
+@import "bootstrap/scss/accordion";
+@import "bootstrap/scss/breadcrumb";
+@import "bootstrap/scss/pagination";
+@import "bootstrap/scss/badge";
+@import "bootstrap/scss/alert";
+@import "bootstrap/scss/progress";
+@import "bootstrap/scss/list-group";
+@import "bootstrap/scss/close";
+@import "bootstrap/scss/toasts";
+@import "bootstrap/scss/modal";
+@import "bootstrap/scss/tooltip";
+@import "bootstrap/scss/popover";
+@import "bootstrap/scss/carousel";
+@import "bootstrap/scss/spinners";
+@import "bootstrap/scss/offcanvas";
+@import "bootstrap/scss/placeholders";
+@import "bootstrap/scss/helpers";
+@import "bootstrap/scss/utilities/api";
 @import "bootstrap-icons/font/bootstrap-icons.css";
