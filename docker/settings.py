@@ -8,10 +8,12 @@ from .base_settings import *
 DEBUG = os.getenv('ENV', 'localdev') == 'localdev'
 
 INSTALLED_APPS.remove('django.contrib.admin')
+INSTALLED_APPS.remove("django.contrib.staticfiles")
 INSTALLED_APPS += [
     'project.apps.InterviewAdminConfig',
     'interview_db.apps.InterviewConfig',
     'rest_framework',
+    'interview_db.apps.ViteStaticFilesConfig',
 ]
 
 TEMPLATES = [
